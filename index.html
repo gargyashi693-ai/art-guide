@@ -1,0 +1,366 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brushwork — A Guide for Hobby Painters</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Caveat:wght@400;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="paper-grain" aria-hidden="true"></div>
+  <div class="bg-blobs" aria-hidden="true">
+    <span class="bg-blob bg-blob-1"></span>
+    <span class="bg-blob bg-blob-2"></span>
+    <span class="bg-blob bg-blob-3"></span>
+    <span class="bg-blob bg-blob-4"></span>
+  </div>
+
+  <header class="site-header">
+    <a class="brand" href="#">
+      <span class="brand-mark">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="11" cy="14" r="9" fill="#c8553d"/>
+          <circle cx="20" cy="12" r="7" fill="#d9a44a" opacity="0.92"/>
+          <circle cx="17" cy="21" r="6" fill="#2d7480" opacity="0.9"/>
+        </svg>
+      </span>
+      <span class="brand-name">Brushwork</span>
+    </a>
+    <nav class="site-nav">
+      <a href="#start">Start</a>
+      <a href="#how">How it works</a>
+      <a href="#start" class="nav-cta">Paint something →</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> For hobbyists who freeze at the canvas</p>
+      <h1>Paint the picture <em>you keep imagining.</em></h1>
+      <p class="lede">
+        Describe the painting in your head, or upload a rough sketch.
+        Brushwork walks you through it — outline to final highlight —
+        with palettes, colour mixes, shading and effects, one stage at a time.
+      </p>
+      <div class="hero-cta-row">
+        <a href="#start" class="cta cta-primary">
+          <span>Begin your painting</span>
+          <span class="cta-arrow">→</span>
+        </a>
+        <a href="#how" class="cta cta-ghost">See how it works</a>
+      </div>
+      <ul class="hero-stats">
+        <li><strong>8</strong><span>guided steps</span></li>
+        <li><strong>10</strong><span>subject palettes</span></li>
+        <li><strong>5</strong><span>mediums</span></li>
+        <li><strong>0</strong><span>excuses left</span></li>
+      </ul>
+    </div>
+
+    <figure class="hero-art" aria-hidden="true">
+      <svg viewBox="0 0 480 520" xmlns="http://www.w3.org/2000/svg">
+        <defs>
+          <radialGradient id="splash-1" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#e87f3a" stop-opacity="0.95"/>
+            <stop offset="100%" stop-color="#e87f3a" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="splash-2" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#2d7480" stop-opacity="0.85"/>
+            <stop offset="100%" stop-color="#2d7480" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="splash-3" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#6b3a5b" stop-opacity="0.85"/>
+            <stop offset="100%" stop-color="#6b3a5b" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="splash-4" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#d9a44a" stop-opacity="0.95"/>
+            <stop offset="100%" stop-color="#d9a44a" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="splash-5" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#5e7c4f" stop-opacity="0.85"/>
+            <stop offset="100%" stop-color="#5e7c4f" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Big watercolor splashes overlapping -->
+        <circle cx="180" cy="200" r="160" fill="url(#splash-1)"/>
+        <circle cx="320" cy="180" r="120" fill="url(#splash-4)"/>
+        <circle cx="140" cy="340" r="130" fill="url(#splash-2)"/>
+        <circle cx="320" cy="340" r="110" fill="url(#splash-3)"/>
+        <circle cx="240" cy="270" r="80"  fill="url(#splash-5)"/>
+
+        <!-- Splatter dots -->
+        <g fill="#1f1612">
+          <circle cx="60" cy="80" r="3"/>
+          <circle cx="420" cy="100" r="4.5"/>
+          <circle cx="80" cy="430" r="3.5"/>
+          <circle cx="420" cy="450" r="3"/>
+          <circle cx="240" cy="40" r="2.5"/>
+          <circle cx="40" cy="260" r="2"/>
+          <circle cx="450" cy="260" r="2.5"/>
+        </g>
+        <g fill="#c8553d" opacity="0.85">
+          <circle cx="110" cy="60" r="6"/>
+          <circle cx="390" cy="470" r="7"/>
+          <circle cx="430" cy="200" r="4"/>
+        </g>
+        <g fill="#2d7480" opacity="0.85">
+          <circle cx="60" cy="370" r="5"/>
+          <circle cx="420" cy="380" r="5"/>
+        </g>
+
+        <!-- A painted brush across the composition -->
+        <g transform="translate(240 260) rotate(28)">
+          <!-- handle -->
+          <rect x="-6" y="-220" width="12" height="240" rx="6" fill="#4a3826"/>
+          <rect x="-6" y="-220" width="12" height="80" rx="6" fill="#8a6a44"/>
+          <!-- ferrule -->
+          <rect x="-10" y="10" width="20" height="22" rx="3" fill="#c79a3b" stroke="#8a6a44" stroke-width="1.5"/>
+          <!-- bristles -->
+          <path d="M-12 32 Q-14 56 -8 78 Q-2 92 0 98 Q2 92 8 78 Q14 56 12 32 Z" fill="#1f1612"/>
+          <!-- wet paint dab at tip -->
+          <ellipse cx="0" cy="105" rx="22" ry="14" fill="#c8553d" opacity="0.9"/>
+          <ellipse cx="0" cy="118" rx="14" ry="6"  fill="#c8553d" opacity="0.5"/>
+        </g>
+      </svg>
+    </figure>
+  </section>
+
+  <section id="start" class="input-section">
+    <header class="section-head">
+      <span class="section-tag">Step 01 — Describe</span>
+      <h2>Tell us what you want to paint</h2>
+      <p class="section-sub">Words, an image, or both. The more you give us, the more tailored the guide.</p>
+    </header>
+
+    <form id="vision-form" class="vision-form">
+      <div class="form-grid">
+        <label class="field">
+          <span class="field-label">Your vision</span>
+          <textarea
+            id="vision"
+            name="vision"
+            rows="6"
+            placeholder="e.g. A misty mountain at sunrise with pine trees in the foreground and a small wooden cabin near a lake..."
+          ></textarea>
+          <span class="field-hint">Mood, lighting, time of day, colours — all help us tailor the guide.</span>
+        </label>
+
+        <div class="field">
+          <span class="field-label">Or upload your sketch</span>
+          <label class="upload" for="sketch">
+            <input type="file" id="sketch" name="sketch" accept="image/*" />
+            <div class="upload-inner">
+              <svg class="upload-icon" viewBox="0 0 32 32" aria-hidden="true">
+                <path d="M16 22V8M8 14l8-8 8 8M6 24h20" stroke="currentColor" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              </svg>
+              <span class="upload-text">Drop an image or click to browse</span>
+              <span class="upload-sub">JPG, PNG, HEIC — up to ~10MB</span>
+            </div>
+          </label>
+          <div id="sketch-preview" class="sketch-preview hidden">
+            <img id="sketch-img" alt="Your sketch preview" />
+            <button type="button" id="clear-sketch" class="clear-btn">Remove</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="options-row">
+        <fieldset class="options">
+          <legend>Your medium</legend>
+          <label class="chip"><input type="radio" name="medium" value="watercolor" checked /><span>Watercolour</span></label>
+          <label class="chip"><input type="radio" name="medium" value="acrylic" /><span>Acrylic</span></label>
+          <label class="chip"><input type="radio" name="medium" value="oil" /><span>Oil</span></label>
+          <label class="chip"><input type="radio" name="medium" value="gouache" /><span>Gouache</span></label>
+          <label class="chip"><input type="radio" name="medium" value="pencil" /><span>Coloured pencil</span></label>
+        </fieldset>
+
+        <fieldset class="options">
+          <legend>Comfort level</legend>
+          <label class="chip"><input type="radio" name="level" value="beginner" checked /><span>Total beginner</span></label>
+          <label class="chip"><input type="radio" name="level" value="some" /><span>Some practice</span></label>
+          <label class="chip"><input type="radio" name="level" value="returning" /><span>Returning painter</span></label>
+        </fieldset>
+      </div>
+
+      <button type="submit" class="cta cta-primary form-submit">
+        <span>Generate my painting guide</span>
+        <span class="cta-arrow">→</span>
+      </button>
+    </form>
+  </section>
+
+  <section id="result" class="result hidden">
+    <header class="result-head">
+      <p class="eyebrow"><span class="eyebrow-dot"></span> Step 02 — Paint</p>
+      <h2 class="result-title">Your painting plan</h2>
+      <p id="vision-echo" class="vision-echo hidden"></p>
+    </header>
+
+    <nav class="step-trail" id="step-trail" aria-label="Painting steps"></nav>
+
+    <div class="step-stage" id="step-stage">
+      <article class="step-panel" data-step="1" data-accent="teal">
+        <div class="panel-head">
+          <span class="panel-num">01</span>
+          <h3>Your reference</h3>
+          <p class="panel-tag">Look here often. Don't copy — translate.</p>
+        </div>
+        <div class="panel-body">
+          <div id="reference-frame" class="reference-frame">
+            <img id="reference-img" alt="Reference for your painting" />
+            <div id="reference-placeholder" class="reference-placeholder">
+              <span>An artist's rendering of your vision will appear here.</span>
+            </div>
+          </div>
+          <p id="reference-caption" class="panel-note"></p>
+        </div>
+      </article>
+
+      <article class="step-panel hidden" data-step="2" data-accent="plum">
+        <div class="panel-head">
+          <span class="panel-num">02</span>
+          <h3>Your colour palette</h3>
+          <p class="panel-tag">Ten paints, chosen for your subject and mood. You don't need more.</p>
+        </div>
+        <div class="panel-body">
+          <div id="palette-swatches" class="palette-grid"></div>
+          <p id="palette-notes" class="panel-note"></p>
+        </div>
+      </article>
+
+      <article class="step-panel hidden" data-step="3" data-accent="ochre">
+        <div class="panel-head">
+          <span class="panel-num">03</span>
+          <h3>Sketching the bones</h3>
+          <p class="panel-tag">Block in the big shapes lightly. Detail comes much later.</p>
+        </div>
+        <div class="panel-body">
+          <ol id="sketch-steps" class="step-cards"></ol>
+        </div>
+      </article>
+
+      <article class="step-panel hidden" data-step="4" data-accent="sage">
+        <div class="panel-head">
+          <span class="panel-num">04</span>
+          <h3>First washes &amp; base layers</h3>
+          <p class="panel-tag">Lay the foundation. Coverage matters less than getting values right.</p>
+        </div>
+        <div class="panel-body">
+          <ol id="base-steps" class="step-cards"></ol>
+        </div>
+      </article>
+
+      <article class="step-panel hidden" data-step="5" data-accent="terracotta">
+        <div class="panel-head">
+          <span class="panel-num">05</span>
+          <h3>Mixing your shades</h3>
+          <p class="panel-tag">Recipes beat guessing. Test on a scrap before you commit to the canvas.</p>
+        </div>
+        <div class="panel-body">
+          <ul id="mixing-tips" class="mix-cards"></ul>
+        </div>
+      </article>
+
+      <article class="step-panel hidden" data-step="6" data-accent="indigo">
+        <div class="panel-head">
+          <span class="panel-num">06</span>
+          <h3>Shadows, highlights &amp; depth</h3>
+          <p class="panel-tag">Seven small moves that turn a flat shape into a form you can almost touch.</p>
+        </div>
+        <div class="panel-body">
+          <div class="substep">
+            <nav id="sub-trail" class="sub-trail" aria-label="Shading sub-steps"></nav>
+            <div id="sub-stage" class="sub-stage"></div>
+            <div class="sub-nav">
+              <button type="button" id="sub-back" class="ghost-sm">← Previous</button>
+              <span id="sub-indicator" class="sub-indicator">1 of 7</span>
+              <button type="button" id="sub-next" class="ghost-sm">Next →</button>
+            </div>
+          </div>
+        </div>
+      </article>
+
+      <article class="step-panel hidden" data-step="7" data-accent="teal-deep">
+        <div class="panel-head">
+          <span class="panel-num">07</span>
+          <h3>Effects that make it sing</h3>
+          <p class="panel-tag">A few techniques carry most of the magic. Pick one or two — not all.</p>
+        </div>
+        <div class="panel-body">
+          <ul id="effects-tips" class="mix-cards"></ul>
+        </div>
+      </article>
+
+      <article class="step-panel hidden" data-step="8" data-accent="gold">
+        <div class="panel-head">
+          <span class="panel-num">08</span>
+          <h3>One more thing</h3>
+          <p class="panel-tag">Before you pick up the brush.</p>
+        </div>
+        <div class="panel-body encouragement">
+          <p id="encouragement"></p>
+          <div class="result-actions">
+            <button type="button" id="restart" class="ghost">Start a different painting</button>
+            <button type="button" id="print" class="ghost">Print this guide</button>
+          </div>
+        </div>
+      </article>
+    </div>
+
+    <footer class="step-nav">
+      <button type="button" id="step-back" class="step-btn step-btn-ghost" disabled>← Back</button>
+      <span id="step-indicator" class="step-indicator">Step 1 of 8</span>
+      <button type="button" id="step-next" class="step-btn step-btn-primary">Next step →</button>
+    </footer>
+  </section>
+
+  <section id="how" class="how">
+    <header class="section-head">
+      <span class="section-tag">How it works</span>
+      <h2>From a thought to a finished painting</h2>
+    </header>
+    <div class="how-grid">
+      <div class="how-card" style="--card-accent: #c8553d;">
+        <span class="how-num">01</span>
+        <h4>You describe; we plan</h4>
+        <p>Type your vision or upload a sketch. We read for subject, mood, lighting and time of day.</p>
+      </div>
+      <div class="how-card" style="--card-accent: #d9a44a;">
+        <span class="how-num">02</span>
+        <h4>A palette, picked for you</h4>
+        <p>Ten harmonious paints for your subject and mood — so you don't drown in forty tubes.</p>
+      </div>
+      <div class="how-card" style="--card-accent: #2d7480;">
+        <span class="how-num">03</span>
+        <h4>Walked through, stage by stage</h4>
+        <p>Eight steps from outline to final highlight. One at a time — no wall of text.</p>
+      </div>
+      <div class="how-card" style="--card-accent: #5e7c4f;">
+        <span class="how-num">04</span>
+        <h4>Confidence built in</h4>
+        <p>Each step tells you what "good enough" looks like so you don't overwork the painting.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="footer-brand">
+      <span class="brand-mark">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="11" cy="14" r="9" fill="#c8553d"/>
+          <circle cx="20" cy="12" r="7" fill="#d9a44a" opacity="0.92"/>
+          <circle cx="17" cy="21" r="6" fill="#2d7480" opacity="0.9"/>
+        </svg>
+      </span>
+      <span>Brushwork</span>
+    </div>
+    <p>Made for people who can see the picture but freeze at the canvas. Pick up the brush.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
