@@ -1,4 +1,8 @@
+/* =============================================================
+   Type scale & design tokens
+   ============================================================= */
 :root {
+  /* Colours */
   --canvas: #f6ecd1;
   --canvas-warm: #f0e0bc;
   --canvas-deep: #ebdcb6;
@@ -24,6 +28,41 @@
   --indigo: #3d4d7a;
   --rose: #c2185b;
 
+  /* Type scale — applied uniformly across the site */
+  --fs-display: clamp(2.4rem, 5vw, 3.8rem);   /* h1 hero */
+  --fs-h2:      clamp(1.9rem, 3.2vw, 2.4rem); /* section heads, result title */
+  --fs-h3:      1.5rem;                       /* panel headings */
+  --fs-h4:      1.125rem;                     /* card titles, field labels, sub-card titles */
+  --fs-h5:      1rem;                         /* small headings, step indicator */
+  --fs-lede:    1.125rem;                     /* lede paragraphs, recipe text */
+  --fs-body:    1rem;                         /* body paragraphs, list items */
+  --fs-sm:      0.875rem;                     /* captions, hints, palette name */
+  --fs-xs:      0.75rem;                      /* eyebrows, meta labels, hex codes */
+
+  /* Handwritten accents */
+  --fs-hand-sm: 1.125rem;
+  --fs-hand-md: 1.4rem;
+  --fs-hand-lg: 1.8rem;
+
+  /* Line heights */
+  --lh-tight:   1.15;
+  --lh-snug:    1.3;
+  --lh-normal:  1.55;
+  --lh-relaxed: 1.65;
+
+  /* Weights */
+  --fw-regular:  400;
+  --fw-medium:   500;
+  --fw-semibold: 600;
+  --fw-bold:     700;
+
+  /* Letter spacing */
+  --ls-tight:  -0.015em;
+  --ls-normal:  0;
+  --ls-wide:    0.08em;
+  --ls-wider:   0.14em;
+
+  /* Effects */
   --shadow-sm: 0 2px 6px rgba(31, 22, 18, 0.06);
   --shadow-md: 0 8px 24px rgba(31, 22, 18, 0.08);
   --shadow-lg: 0 22px 50px rgba(31, 22, 18, 0.10);
@@ -42,8 +81,9 @@ html, body {
   background: var(--canvas);
   color: var(--ink);
   font-family: 'Inter', system-ui, -apple-system, sans-serif;
-  font-weight: 400;
-  line-height: 1.6;
+  font-weight: var(--fw-regular);
+  font-size: 16px;
+  line-height: var(--lh-relaxed);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
@@ -59,18 +99,15 @@ body {
     radial-gradient(circle at 0% 100%, rgba(107, 58, 91, 0.08), transparent 45%);
 }
 
-/* Paper grain overlay */
+/* Paper grain + background blobs */
 .paper-grain {
-  position: fixed;
-  inset: 0;
+  position: fixed; inset: 0;
   pointer-events: none;
   z-index: 1;
   opacity: 0.5;
   background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='240' height='240'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' seed='4'/><feColorMatrix values='0 0 0 0 0.12  0 0 0 0 0.09  0 0 0 0 0.06  0 0 0 0.18 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>");
   mix-blend-mode: multiply;
 }
-
-/* Decorative background blobs */
 .bg-blobs { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
 .bg-blob {
   position: absolute;
@@ -83,45 +120,55 @@ body {
 .bg-blob-2 { width: 420px; height: 420px; background: var(--ochre); top: 240px; right: -160px; }
 .bg-blob-3 { width: 360px; height: 360px; background: var(--teal); bottom: -120px; left: 10%; }
 .bg-blob-4 { width: 400px; height: 400px; background: var(--plum); bottom: -160px; right: -100px; }
-
 body > * { position: relative; z-index: 2; }
 .paper-grain { z-index: 1; }
 .bg-blobs { z-index: 0; }
 
-/* Typography */
+/* =============================================================
+   Typography — single source of truth
+   ============================================================= */
+
+/* All h1-h4 share family, weight, colour, letter-spacing.
+   Sizes and line-heights vary by level. */
 h1, h2, h3, h4, h5 {
   font-family: 'Cormorant Garamond', 'Georgia', serif;
-  font-weight: 600;
+  font-weight: var(--fw-semibold);
   color: var(--ink);
-  letter-spacing: -0.015em;
-  line-height: 1.1;
+  letter-spacing: var(--ls-tight);
   margin: 0 0 0.5em;
 }
+h1 { font-size: var(--fs-display); line-height: var(--lh-tight); }
+h2 { font-size: var(--fs-h2);      line-height: var(--lh-tight); }
+h3 { font-size: var(--fs-h3);      line-height: var(--lh-snug); }
+h4 { font-size: var(--fs-h4);      line-height: var(--lh-snug); }
+h5 { font-size: var(--fs-h5);      line-height: var(--lh-snug); }
 
-h1 { font-size: clamp(2.4rem, 5.5vw, 4.4rem); }
-h2 { font-size: clamp(1.9rem, 3.8vw, 2.8rem); }
-h3 { font-size: clamp(1.4rem, 2.2vw, 1.7rem); margin-top: 0; }
-h4 { font-size: 1.2rem; }
+h1 em { font-style: italic; color: var(--terracotta); font-weight: var(--fw-medium); }
 
-h1 em { font-style: italic; color: var(--terracotta); font-weight: 500; }
-
-p { margin: 0 0 0.9em; color: var(--ink-soft); }
+p {
+  font-size: var(--fs-body);
+  line-height: var(--lh-relaxed);
+  margin: 0 0 0.9em;
+  color: var(--ink-soft);
+}
 
 a { color: var(--terracotta-deep); text-decoration: none; transition: color 0.18s ease; }
 a:hover { color: var(--terracotta); }
 
-/* Eyebrow + section tags */
+/* Repeating typographic patterns — used everywhere they appear */
+
 .eyebrow {
   font-family: 'Inter', sans-serif;
-  font-size: 0.82rem;
-  font-weight: 600;
-  letter-spacing: 0.16em;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-wider);
   text-transform: uppercase;
   color: var(--terracotta-deep);
   margin: 0 0 0.8rem;
   display: inline-flex;
   align-items: center;
   gap: 0.55rem;
+  line-height: 1.4;
 }
 .eyebrow-dot {
   width: 8px; height: 8px; border-radius: 50%;
@@ -132,10 +179,12 @@ a:hover { color: var(--terracotta); }
 .section-tag {
   display: inline-block;
   font-family: 'Caveat', cursive;
-  font-size: 1.5rem;
+  font-size: var(--fs-hand-md);
+  font-weight: var(--fw-semibold);
   color: var(--terracotta);
   margin-bottom: 0.2rem;
   transform: rotate(-1.5deg);
+  line-height: 1;
 }
 
 .section-head {
@@ -152,9 +201,15 @@ a:hover { color: var(--terracotta); }
   margin: 0.4rem auto 0;
   background: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 110 8'><path d='M2 5 Q 30 1, 55 4 T 108 3' stroke='%23c8553d' stroke-width='3' fill='none' stroke-linecap='round'/></svg>") center/contain no-repeat;
 }
-.section-sub { color: var(--muted); font-size: 1.05rem; }
+.section-sub {
+  color: var(--muted);
+  font-size: var(--fs-lede);
+  line-height: var(--lh-relaxed);
+}
 
-/* HEADER */
+/* =============================================================
+   Header
+   ============================================================= */
 .site-header {
   display: flex;
   justify-content: space-between;
@@ -173,12 +228,12 @@ a:hover { color: var(--terracotta); }
   align-items: center;
   gap: 0.7rem;
   font-family: 'Cormorant Garamond', serif;
-  font-size: 1.55rem;
-  font-weight: 700;
+  font-size: 1.4rem;
+  font-weight: var(--fw-bold);
   color: var(--ink);
-  letter-spacing: -0.01em;
+  letter-spacing: var(--ls-tight);
+  line-height: 1;
 }
-
 .brand-mark {
   display: inline-flex;
   width: 32px;
@@ -187,7 +242,11 @@ a:hover { color: var(--terracotta); }
 .brand-mark svg { width: 100%; height: 100%; filter: drop-shadow(0 2px 4px rgba(31, 22, 18, 0.15)); }
 
 .site-nav { display: flex; align-items: center; gap: 1.6rem; }
-.site-nav a { color: var(--ink-soft); font-size: 0.95rem; font-weight: 500; }
+.site-nav a {
+  color: var(--ink-soft);
+  font-size: var(--fs-body);
+  font-weight: var(--fw-medium);
+}
 .site-nav a:hover { color: var(--terracotta); }
 
 .nav-cta {
@@ -195,13 +254,15 @@ a:hover { color: var(--terracotta); }
   color: var(--canvas) !important;
   padding: 0.55rem 1.1rem;
   border-radius: 999px;
-  font-size: 0.9rem;
-  font-weight: 500;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
   transition: background 0.2s ease, transform 0.15s ease;
 }
 .nav-cta:hover { background: var(--terracotta-deep); color: var(--canvas) !important; transform: translateY(-1px); }
 
-/* HERO */
+/* =============================================================
+   Hero
+   ============================================================= */
 .hero {
   display: grid;
   grid-template-columns: 1.15fr 1fr;
@@ -213,11 +274,11 @@ a:hover { color: var(--terracotta); }
 }
 
 .lede {
-  font-size: 1.18rem;
+  font-size: var(--fs-lede);
+  line-height: var(--lh-relaxed);
   color: var(--ink-soft);
   max-width: 32em;
   margin: 1.1rem 0 1.8rem;
-  line-height: 1.6;
 }
 
 .hero-cta-row {
@@ -235,8 +296,9 @@ a:hover { color: var(--terracotta); }
   border: none;
   border-radius: 999px;
   font-family: inherit;
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+  line-height: 1;
   cursor: pointer;
   text-decoration: none;
   transition: transform 0.15s ease, box-shadow 0.2s ease, background 0.2s ease;
@@ -254,7 +316,7 @@ a:hover { color: var(--terracotta); }
   border: 1.5px solid var(--ink);
 }
 .cta-ghost:hover { background: var(--ink); color: var(--canvas); }
-.cta-arrow { display: inline-block; transition: transform 0.18s ease; font-weight: 500; }
+.cta-arrow { display: inline-block; transition: transform 0.18s ease; font-weight: var(--fw-medium); }
 .cta:hover .cta-arrow { transform: translateX(4px); }
 
 .hero-stats {
@@ -265,23 +327,22 @@ a:hover { color: var(--terracotta); }
   grid-template-columns: repeat(4, auto);
   gap: 1.6rem 2rem;
 }
-.hero-stats li {
-  display: flex;
-  flex-direction: column;
-  gap: 0.1rem;
-}
+.hero-stats li { display: flex; flex-direction: column; gap: 0.15rem; }
 .hero-stats strong {
   font-family: 'Cormorant Garamond', serif;
   font-size: 2.2rem;
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   color: var(--terracotta);
   line-height: 1;
+  letter-spacing: var(--ls-tight);
 }
 .hero-stats span {
-  font-size: 0.8rem;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
   color: var(--muted);
-  letter-spacing: 0.05em;
+  letter-spacing: var(--ls-wide);
   text-transform: uppercase;
+  line-height: 1.4;
 }
 
 .hero-art {
@@ -294,7 +355,9 @@ a:hover { color: var(--terracotta); }
 }
 .hero-art svg { width: 100%; height: 100%; }
 
-/* INPUT SECTION */
+/* =============================================================
+   Input section
+   ============================================================= */
 .input-section {
   max-width: 1100px;
   margin: 0 auto;
@@ -317,7 +380,6 @@ a:hover { color: var(--terracotta); }
   background: linear-gradient(90deg, var(--terracotta), var(--ochre), var(--sage), var(--teal), var(--plum));
   border-radius: 12px 12px 0 0;
   opacity: 0.92;
-  filter: blur(0.5px);
 }
 
 .form-grid {
@@ -328,14 +390,26 @@ a:hover { color: var(--terracotta); }
 }
 
 .field { display: flex; flex-direction: column; }
-.field-label {
+
+/* All field labels use the same scale — same as card-title and h4 */
+.field-label,
+.options legend {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 1.3rem;
-  font-weight: 600;
-  margin-bottom: 0.6rem;
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-semibold);
+  letter-spacing: var(--ls-tight);
+  line-height: var(--lh-snug);
   color: var(--ink);
+  margin: 0 0 0.6rem;
+  padding: 0;
 }
-.field-hint { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+
+.field-hint {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-normal);
+  color: var(--muted);
+  margin-top: 0.5rem;
+}
 
 textarea {
   width: 100%;
@@ -343,7 +417,8 @@ textarea {
   border: 1.5px solid var(--line);
   border-radius: var(--radius-md);
   font-family: inherit;
-  font-size: 1rem;
+  font-size: var(--fs-body);
+  line-height: var(--lh-relaxed);
   background: var(--canvas);
   color: var(--ink);
   resize: vertical;
@@ -373,8 +448,17 @@ textarea:focus {
 .upload input { display: none; }
 .upload-inner { display: flex; flex-direction: column; align-items: center; gap: 0.45rem; }
 .upload-icon { width: 36px; height: 36px; color: var(--terracotta); }
-.upload-text { font-weight: 600; color: var(--ink); }
-.upload-sub { font-size: 0.8rem; color: var(--muted); }
+.upload-text {
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
+  color: var(--ink);
+  line-height: 1.4;
+}
+.upload-sub {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  line-height: 1.4;
+}
 
 .sketch-preview {
   margin-top: 0.8rem;
@@ -393,8 +477,8 @@ textarea:focus {
   border: none;
   border-radius: 999px;
   padding: 0.35rem 0.8rem;
-  font-size: 0.78rem;
-  font-weight: 500;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-medium);
   cursor: pointer;
 }
 
@@ -410,28 +494,21 @@ textarea:focus {
   padding: 0;
   margin: 0;
 }
-.options legend {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.15rem;
-  font-weight: 600;
-  margin-bottom: 0.7rem;
-  color: var(--ink);
-  padding: 0;
-}
 
 .chip {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
   padding: 0.5rem 0.95rem;
   border: 1.5px solid var(--line);
   border-radius: 999px;
   cursor: pointer;
-  font-size: 0.92rem;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
   color: var(--ink-soft);
   background: var(--canvas);
   transition: all 0.18s ease;
   margin: 0 0.45rem 0.45rem 0;
+  line-height: 1.2;
 }
 .chip:hover { border-color: var(--terracotta); color: var(--ink); }
 .chip input { position: absolute; opacity: 0; pointer-events: none; }
@@ -443,7 +520,9 @@ textarea:focus {
 
 .form-submit { margin-top: 0.5rem; }
 
-/* RESULT */
+/* =============================================================
+   Result section
+   ============================================================= */
 .hidden { display: none !important; }
 
 .result {
@@ -452,12 +531,9 @@ textarea:focus {
   padding: clamp(2.5rem, 6vw, 5rem) clamp(1.2rem, 5vw, 3.5rem);
 }
 
-.result-head {
-  text-align: center;
-  margin-bottom: 2.6rem;
-}
+.result-head { text-align: center; margin-bottom: 2.6rem; }
 .result-head .eyebrow { justify-content: center; }
-.result-title { font-size: clamp(2.2rem, 4.5vw, 3.2rem); margin: 0.4rem 0; }
+.result-title { font-size: var(--fs-h2); line-height: var(--lh-tight); margin: 0.4rem 0; }
 .result-title::after {
   content: '';
   display: block;
@@ -468,12 +544,13 @@ textarea:focus {
 }
 .vision-echo {
   font-family: 'Caveat', cursive;
-  font-size: 1.6rem;
+  font-size: var(--fs-hand-md);
+  font-weight: var(--fw-semibold);
   color: var(--terracotta-deep);
   text-align: center;
   margin: 1.4rem auto 0;
   max-width: 50em;
-  line-height: 1.3;
+  line-height: var(--lh-snug);
   padding: 0.7rem 1.5rem;
   position: relative;
 }
@@ -515,8 +592,9 @@ textarea:focus {
   border-radius: 999px;
   color: var(--muted);
   font-family: inherit;
-  font-size: 0.88rem;
-  font-weight: 500;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
+  line-height: 1.2;
   transition: background 0.18s, color 0.18s, transform 0.15s;
   position: relative;
   white-space: nowrap;
@@ -531,8 +609,9 @@ textarea:focus {
   border-radius: 50%;
   background: var(--canvas-warm);
   color: var(--muted);
-  font-size: 0.78rem;
-  font-weight: 700;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  letter-spacing: 0;
   transition: all 0.2s ease;
   flex-shrink: 0;
 }
@@ -545,7 +624,7 @@ textarea:focus {
 .trail-step.active {
   color: var(--ink);
   background: var(--canvas-warm);
-  font-weight: 600;
+  font-weight: var(--fw-semibold);
 }
 .trail-step.active .trail-num { transform: scale(1.1); }
 
@@ -591,22 +670,29 @@ textarea:focus {
 .panel-num {
   display: inline-block;
   font-family: 'Caveat', cursive;
-  font-size: 1.6rem;
+  font-size: var(--fs-hand-md);
+  font-weight: var(--fw-semibold);
   color: var(--accent, var(--terracotta));
   margin-bottom: 0.2rem;
-  letter-spacing: 0.05em;
+  letter-spacing: 0.04em;
+  line-height: 1;
 }
 .panel-head h3 { color: var(--ink); }
 .panel-tag {
-  font-size: 1rem;
+  font-size: var(--fs-body);
+  line-height: var(--lh-relaxed);
   color: var(--muted);
   margin: 0.4rem 0 0;
   font-style: italic;
-  line-height: 1.5;
 }
 
-.panel-body { line-height: 1.65; }
-.panel-note { font-size: 0.95rem; color: var(--ink-soft); margin: 0.8rem 0 0; }
+.panel-body { line-height: var(--lh-relaxed); }
+.panel-note {
+  font-size: var(--fs-body);
+  line-height: var(--lh-relaxed);
+  color: var(--ink-soft);
+  margin: 1rem 0 0;
+}
 
 /* Reference frame */
 .reference-frame {
@@ -638,9 +724,11 @@ textarea:focus {
   color: var(--muted);
   padding: 1rem;
   font-family: 'Caveat', cursive;
-  font-size: 1.4rem;
+  font-size: var(--fs-hand-md);
+  font-weight: var(--fw-semibold);
   background: linear-gradient(135deg, var(--cream), var(--canvas-warm));
   border-radius: var(--radius-sm);
+  line-height: var(--lh-snug);
 }
 
 /* Palette grid */
@@ -671,68 +759,139 @@ textarea:focus {
   margin-bottom: 0.55rem;
 }
 .palette-name {
-  font-size: 0.78rem;
-  font-weight: 600;
+  font-family: 'Inter', sans-serif;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-semibold);
   color: var(--ink);
-  line-height: 1.25;
+  line-height: var(--lh-snug);
 }
 .palette-hex {
   font-family: 'Inter', monospace;
-  font-size: 0.7rem;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-regular);
   color: var(--muted);
-  margin-top: 0.15rem;
+  margin-top: 0.2rem;
   letter-spacing: 0.04em;
+  line-height: 1.4;
 }
 
-/* Step cards (sketch / base layer lists) */
+/* =============================================================
+   Rich guidance cards (sketch / base / mixing / effects)
+   ============================================================= */
 .step-cards, .mix-cards {
   list-style: none;
   padding: 0;
   margin: 0;
   display: grid;
-  gap: 0.85rem;
+  gap: 1rem;
 }
 .step-cards li, .mix-cards li {
   position: relative;
   background: var(--canvas);
   border: 1px solid var(--line);
   border-radius: var(--radius-md);
-  padding: 1rem 1.2rem 1rem 3.4rem;
-  color: var(--ink-soft);
-  line-height: 1.6;
+  padding: 1.4rem 1.5rem;
   transition: transform 0.18s, box-shadow 0.2s;
 }
 .step-cards li:hover, .mix-cards li:hover {
-  transform: translateX(2px);
-  box-shadow: var(--shadow-sm);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-md);
 }
+
+/* Numbered step cards (sketch + base layers) */
 .step-cards { counter-reset: step; }
-.step-cards li { counter-increment: step; }
+.step-cards li {
+  counter-increment: step;
+  padding-left: 4.2rem;
+}
 .step-cards li::before {
   content: counter(step, decimal-leading-zero);
   position: absolute;
-  left: 1rem;
-  top: 0.95rem;
+  left: 1.4rem;
+  top: 1.4rem;
   font-family: 'Cormorant Garamond', serif;
-  font-size: 1.3rem;
-  font-weight: 700;
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-bold);
   color: var(--accent, var(--terracotta));
   line-height: 1;
+  letter-spacing: var(--ls-tight);
 }
-.mix-cards li::before {
-  content: '';
-  position: absolute;
-  left: 1.2rem;
-  top: 1.3rem;
-  width: 14px;
-  height: 14px;
-  border-radius: 50%;
-  background: var(--accent, var(--terracotta));
-  box-shadow: 0 0 0 4px rgba(200, 85, 61, 0.2);
-}
-.step-cards li strong, .mix-cards li strong { color: var(--ink); }
 
-/* Sub-stepper (shading) */
+/* Card title — used in step cards, mix cards, sub-card */
+.card-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: var(--fs-h4);
+  font-weight: var(--fw-semibold);
+  color: var(--ink);
+  margin: 0 0 0.8rem;
+  line-height: var(--lh-snug);
+  letter-spacing: var(--ls-tight);
+}
+
+/* Each labelled row inside a rich card (why / how / avoid / recipe / when) */
+.card-row {
+  display: grid;
+  grid-template-columns: 80px 1fr;
+  gap: 0.8rem;
+  margin: 0 0 0.7rem;
+  font-size: var(--fs-body);
+  line-height: var(--lh-relaxed);
+  color: var(--ink-soft);
+}
+.card-row:last-child { margin-bottom: 0; }
+
+.card-label {
+  font-family: 'Inter', sans-serif;
+  font-size: var(--fs-xs);
+  font-weight: var(--fw-bold);
+  text-transform: uppercase;
+  letter-spacing: var(--ls-wider);
+  padding-top: 0.32rem;
+  text-align: right;
+  color: var(--accent, var(--muted));
+  line-height: 1.4;
+  white-space: nowrap;
+}
+
+.card-text { display: block; }
+.card-text strong { color: var(--ink); font-weight: var(--fw-semibold); }
+
+/* Label colours by row type — give each label its own accent */
+.card-row--recipe .card-label { color: var(--terracotta); }
+.card-row--why .card-label    { color: var(--teal); }
+.card-row--how .card-label    { color: var(--sage-deep); }
+.card-row--when .card-label   { color: var(--plum); }
+.card-row--avoid .card-label  { color: var(--terracotta-deep); }
+
+/* Recipe text uses serif italic for distinction */
+.card-row--recipe .card-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: var(--fs-lede);
+  color: var(--ink);
+  line-height: var(--lh-snug);
+}
+
+.card-tag {
+  font-style: italic;
+  color: var(--muted);
+  margin: -0.4rem 0 0.9rem;
+  font-size: var(--fs-body);
+  line-height: var(--lh-relaxed);
+}
+
+.card-body {
+  font-size: var(--fs-body);
+  line-height: var(--lh-relaxed);
+  color: var(--ink-soft);
+}
+
+/* Mix cards are slightly different — no decimal number on the side */
+.mix-cards li { padding: 1.4rem 1.5rem; }
+
+/* =============================================================
+   Sub-stepper (shading)
+   ============================================================= */
 .substep {
   background: var(--canvas);
   border: 1px solid var(--line);
@@ -752,15 +911,16 @@ textarea:focus {
   border-radius: 50%;
   border: 1.5px solid var(--line);
   background: var(--cream);
-  font-family: inherit;
-  font-size: 0.88rem;
-  font-weight: 700;
+  font-family: 'Inter', sans-serif;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-bold);
   color: var(--muted);
   cursor: pointer;
   transition: all 0.18s ease;
   display: inline-flex;
   align-items: center;
   justify-content: center;
+  line-height: 1;
 }
 .sub-dot:hover { border-color: var(--indigo); color: var(--ink); }
 .sub-dot.done { background: var(--indigo); color: #fffbf0; border-color: var(--indigo); opacity: 0.7; }
@@ -776,24 +936,21 @@ textarea:focus {
   background: var(--cream);
   border: 1px solid var(--line-soft);
   border-radius: var(--radius-md);
-  padding: 1.4rem 1.6rem;
+  padding: 1.6rem 1.8rem;
   animation: panelIn 0.3s ease;
-  min-height: 160px;
+  min-height: 200px;
 }
 .sub-card-eyebrow {
   font-family: 'Caveat', cursive;
   color: var(--indigo);
-  font-size: 1.2rem;
+  font-size: var(--fs-hand-sm);
+  font-weight: var(--fw-semibold);
   margin-bottom: 0.2rem;
+  line-height: 1.2;
 }
-.sub-card h4 {
-  margin: 0 0 0.5rem;
-  font-size: 1.4rem;
-}
-.sub-card p {
-  color: var(--ink-soft);
-  margin: 0;
-  line-height: 1.65;
+.sub-card .card-title {
+  font-size: var(--fs-h3);
+  margin-bottom: 0.4rem;
 }
 
 .sub-nav {
@@ -804,10 +961,12 @@ textarea:focus {
   gap: 1rem;
 }
 .sub-indicator {
-  font-size: 0.85rem;
+  font-family: 'Inter', sans-serif;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
   color: var(--muted);
-  font-weight: 500;
-  letter-spacing: 0.05em;
+  letter-spacing: var(--ls-wide);
+  text-transform: uppercase;
 }
 
 .ghost-sm {
@@ -816,16 +975,19 @@ textarea:focus {
   color: var(--ink);
   padding: 0.5rem 1rem;
   font-family: inherit;
-  font-size: 0.88rem;
-  font-weight: 500;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
   border-radius: 999px;
   cursor: pointer;
   transition: all 0.18s ease;
+  line-height: 1.2;
 }
 .ghost-sm:hover:not(:disabled) { background: var(--ink); color: var(--canvas); }
 .ghost-sm:disabled { opacity: 0.35; cursor: not-allowed; }
 
-/* Encouragement */
+/* =============================================================
+   Encouragement (step 8)
+   ============================================================= */
 .encouragement {
   background: linear-gradient(135deg, rgba(212, 164, 55, 0.12), rgba(200, 85, 61, 0.10));
   border-radius: var(--radius-md);
@@ -834,10 +996,11 @@ textarea:focus {
 }
 .encouragement p {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 1.35rem;
+  font-size: var(--fs-lede);
+  font-weight: var(--fw-medium);
   font-style: italic;
   color: var(--ink);
-  line-height: 1.5;
+  line-height: var(--lh-relaxed);
   margin: 0 0 1.4rem;
 }
 
@@ -856,14 +1019,17 @@ textarea:focus {
   padding: 0.7rem 1.4rem;
   border-radius: 999px;
   font-family: inherit;
-  font-size: 0.95rem;
-  font-weight: 500;
+  font-size: var(--fs-sm);
+  font-weight: var(--fw-medium);
   cursor: pointer;
   transition: all 0.18s ease;
+  line-height: 1.2;
 }
 .ghost:hover { background: var(--ink); color: var(--canvas); }
 
-/* Main step nav */
+/* =============================================================
+   Main step nav
+   ============================================================= */
 .step-nav {
   display: flex;
   justify-content: space-between;
@@ -878,19 +1044,22 @@ textarea:focus {
 }
 .step-indicator {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 1.1rem;
+  font-size: var(--fs-h5);
+  font-weight: var(--fw-semibold);
   color: var(--ink);
-  font-weight: 600;
+  line-height: 1;
+  letter-spacing: var(--ls-tight);
 }
 .step-btn {
   font-family: inherit;
-  font-size: 1rem;
-  font-weight: 600;
+  font-size: var(--fs-body);
+  font-weight: var(--fw-semibold);
   border-radius: 999px;
   padding: 0.75rem 1.4rem;
   cursor: pointer;
   transition: all 0.18s ease;
   border: none;
+  line-height: 1.1;
 }
 .step-btn-ghost {
   background: transparent;
@@ -906,7 +1075,9 @@ textarea:focus {
 }
 .step-btn-primary:hover { transform: translateY(-1px); box-shadow: 0 14px 28px -8px rgba(200, 85, 61, 0.7); }
 
-/* HOW IT WORKS */
+/* =============================================================
+   How it works
+   ============================================================= */
 .how {
   max-width: 1200px;
   margin: 0 auto;
@@ -938,15 +1109,22 @@ textarea:focus {
 }
 .how-num {
   font-family: 'Cormorant Garamond', serif;
-  font-size: 2rem;
-  font-weight: 700;
+  font-size: var(--fs-h3);
+  font-weight: var(--fw-bold);
   color: var(--card-accent);
   line-height: 1;
+  letter-spacing: var(--ls-tight);
 }
 .how-card h4 { margin: 0.5rem 0 0.4rem; }
-.how-card p { font-size: 0.95rem; margin: 0; }
+.how-card p {
+  font-size: var(--fs-body);
+  line-height: var(--lh-relaxed);
+  margin: 0;
+}
 
-/* FOOTER */
+/* =============================================================
+   Footer
+   ============================================================= */
 .site-footer {
   text-align: center;
   padding: 2.5rem 1.5rem 3rem;
@@ -960,14 +1138,22 @@ textarea:focus {
   gap: 0.5rem;
   font-family: 'Cormorant Garamond', serif;
   font-size: 1.3rem;
-  font-weight: 700;
+  font-weight: var(--fw-bold);
   color: var(--ink);
   margin-bottom: 0.6rem;
+  letter-spacing: var(--ls-tight);
+  line-height: 1;
 }
 .footer-brand .brand-mark { width: 24px; height: 24px; }
-.site-footer p { font-size: 0.95rem; margin: 0; }
+.site-footer p {
+  font-size: var(--fs-sm);
+  line-height: var(--lh-relaxed);
+  margin: 0;
+}
 
-/* RESPONSIVE */
+/* =============================================================
+   Responsive
+   ============================================================= */
 @media (max-width: 920px) {
   .hero { grid-template-columns: 1fr; gap: 2.5rem; }
   .hero-art { max-width: 360px; margin: 0 auto; }
@@ -977,24 +1163,215 @@ textarea:focus {
   .nav-cta { display: none; }
 }
 
-@media (max-width: 600px) {
-  h1 { font-size: 2.3rem; }
-  .hero { padding-top: 2rem; }
+@media (max-width: 640px) {
+  :root { --fs-display: 2.1rem; }
   .step-nav { flex-direction: column; }
   .step-indicator { order: -1; }
   .step-btn { width: 100%; justify-content: center; display: flex; }
   .palette-color { width: 54px; height: 54px; }
-  .step-cards li, .mix-cards li { padding-left: 3rem; }
+  .step-cards li { padding-left: 3.6rem; }
+  .step-cards li::before { left: 1rem; }
+
+  /* Stack label above text for narrow screens */
+  .card-row {
+    grid-template-columns: 1fr;
+    gap: 0.15rem;
+    margin-bottom: 0.9rem;
+  }
+  .card-label {
+    text-align: left;
+    padding-top: 0;
+  }
 }
 
+/* =============================================================
+   Print styles
+   The stepper hides 7 of 8 panels on screen via .hidden;
+   for print we override that so the full guide flows in order.
+   ============================================================= */
 @media print {
-  .site-header, .hero, .input-section, .how, .site-footer,
-  .step-nav, .step-trail, .result-actions, .bg-blobs, .paper-grain {
+  /* Hide all interactive chrome. */
+  .site-header,
+  .hero,
+  .input-section,
+  .how,
+  .site-footer,
+  .step-nav,
+  .step-trail,
+  .result-actions,
+  .bg-blobs,
+  .paper-grain,
+  .sub-trail,
+  .sub-nav {
     display: none !important;
   }
-  body { background: white; }
-  .step-panel { display: block !important; box-shadow: none; border: 1px solid #ccc; margin-bottom: 1rem; page-break-inside: avoid; }
-  .step-panel.hidden { display: block !important; }
-  .sub-card { display: block !important; }
-  .sub-trail, .sub-nav { display: none !important; }
+
+  body {
+    background: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  /* Force the result to be visible, even if user prints before submitting. */
+  .result,
+  .result.hidden {
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: none !important;
+  }
+
+  .result-head { margin-bottom: 1rem !important; }
+  .result-title { font-size: 1.6rem !important; }
+  .result-head .eyebrow { color: #000 !important; }
+  .result-title::after { display: none !important; }
+  .vision-echo {
+    color: #000 !important;
+    font-size: 1.1rem !important;
+    border-top: 1px solid #999;
+    border-bottom: 1px solid #999;
+    padding: 0.5rem 0 !important;
+  }
+  .vision-echo::before, .vision-echo::after { display: none !important; }
+
+  /* Show every step panel in order, regardless of .hidden. */
+  .step-panel,
+  .step-panel.hidden {
+    display: block !important;
+    visibility: visible !important;
+    box-shadow: none !important;
+    border: 1px solid #999 !important;
+    background: #ffffff !important;
+    margin: 0 0 0.8rem !important;
+    padding: 1rem 1.2rem !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    animation: none !important;
+    overflow: visible !important;
+  }
+  /* The colored top border on each panel — print as a thin dark bar
+     so each section visually starts cleanly even in B&W. */
+  .step-panel::before {
+    background: #000 !important;
+    opacity: 1 !important;
+    height: 3px !important;
+  }
+
+  .panel-head { margin-bottom: 0.7rem !important; }
+  .panel-num,
+  .panel-tag,
+  .panel-note,
+  .card-tag {
+    color: #333 !important;
+  }
+  h1, h2, h3, h4, h5, p, li {
+    color: #000 !important;
+  }
+
+  /* Sub-stepper: show all seven sub-cards in order. */
+  .substep {
+    background: #ffffff !important;
+    border: none !important;
+    padding: 0 !important;
+  }
+  .sub-card,
+  .sub-card.hidden {
+    display: block !important;
+    visibility: visible !important;
+    background: #ffffff !important;
+    border: 1px solid #bbb !important;
+    margin: 0 0 0.6rem !important;
+    padding: 0.9rem 1.1rem !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    min-height: 0 !important;
+    animation: none !important;
+  }
+  .sub-card-eyebrow { color: #555 !important; }
+
+  /* Rich guidance cards — strip backgrounds, keep structure. */
+  .step-cards li,
+  .mix-cards li {
+    background: #ffffff !important;
+    border: 1px solid #bbb !important;
+    padding: 0.9rem 1.1rem 0.9rem 3.5rem !important;
+    margin: 0 0 0.5rem !important;
+    box-shadow: none !important;
+    page-break-inside: avoid;
+    break-inside: avoid;
+    transform: none !important;
+  }
+  .mix-cards li { padding-left: 1.1rem !important; }
+  .step-cards li::before { color: #000 !important; }
+
+  .card-title { color: #000 !important; }
+  .card-row { color: #000 !important; }
+  .card-label {
+    color: #000 !important;
+    border-left: 2px solid #000;
+    padding-left: 0.4rem !important;
+    text-align: left !important;
+  }
+  .card-text { color: #000 !important; }
+  .card-text strong { color: #000 !important; }
+  .card-row--recipe .card-text { color: #000 !important; }
+
+  /* Reference frame: ensure the image (uploaded or generated SVG) prints. */
+  .reference-frame {
+    box-shadow: none !important;
+    border: 1px solid #999 !important;
+    background: #fff !important;
+    max-width: 360px !important;
+    aspect-ratio: 4 / 5;
+    padding: 0.4rem !important;
+  }
+  .reference-frame img {
+    display: block !important;
+    max-width: 100% !important;
+    height: auto !important;
+    /* Allow SVGs (with background fills) to print in colour */
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+  .reference-placeholder { display: none !important; }
+  .reference-frame img.hidden { display: none !important; }
+
+  /* Palette: print the colour fills (with a dark border for B&W
+     readability), plus the hex code stays readable as text. */
+  .palette-grid {
+    display: grid !important;
+    grid-template-columns: repeat(5, 1fr) !important;
+    gap: 0.5rem !important;
+  }
+  .palette-chip {
+    background: #ffffff !important;
+    border: 1px solid #999 !important;
+    padding: 0.5rem 0.3rem !important;
+    box-shadow: none !important;
+    transform: none !important;
+  }
+  .palette-color {
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    width: 44px !important;
+    height: 44px !important;
+    border: 2px solid #000 !important;
+    box-shadow: none !important;
+    margin-bottom: 0.3rem !important;
+  }
+  .palette-name { color: #000 !important; font-size: 0.7rem !important; }
+  .palette-hex  { color: #333 !important; font-size: 0.65rem !important; }
+
+  .encouragement {
+    background: #ffffff !important;
+    border: 1px solid #999 !important;
+  }
+  .encouragement p { color: #000 !important; }
+
+  /* Make sure nothing has a stuck animation/opacity in print. */
+  * {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+
+  @page { margin: 1.5cm; }
 }
