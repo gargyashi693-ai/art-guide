@@ -1,0 +1,195 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Brushwork — A Guide for Hobby Painters</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Inter:wght@300;400;500;600&family=Caveat:wght@400;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="brand">
+      <span class="brand-mark">✦</span>
+      <span class="brand-name">Brushwork</span>
+    </div>
+    <nav>
+      <a href="#start">Start</a>
+      <a href="#how">How it works</a>
+      <a href="#palette">Palette tips</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-text">
+      <p class="eyebrow">For the hobbyist who hesitates at the blank canvas</p>
+      <h1>Paint the thing you keep imagining.</h1>
+      <p class="lede">
+        Describe the picture in your head, or upload your rough sketch.
+        We'll turn it into a step-by-step painting guide — from first
+        outline to the final highlight — with colour mixes, shading
+        techniques, and confidence-builders along the way.
+      </p>
+      <a href="#start" class="cta">Begin your painting →</a>
+    </div>
+    <div class="hero-art" aria-hidden="true">
+      <div class="swatch swatch-1"></div>
+      <div class="swatch swatch-2"></div>
+      <div class="swatch swatch-3"></div>
+      <div class="swatch swatch-4"></div>
+      <div class="swatch swatch-5"></div>
+      <div class="brush"></div>
+    </div>
+  </section>
+
+  <section id="start" class="input-section">
+    <h2>1. Tell us what you want to paint</h2>
+    <p class="section-sub">Describe your vision in your own words, upload a sketch, or do both.</p>
+
+    <form id="vision-form" class="vision-form">
+      <div class="form-grid">
+        <label class="field">
+          <span class="field-label">Your vision</span>
+          <textarea
+            id="vision"
+            name="vision"
+            rows="6"
+            placeholder="e.g. A misty mountain at sunrise with pine trees in the foreground and a small wooden cabin near a lake..."
+          ></textarea>
+          <span class="field-hint">The more detail (mood, lighting, time of day, colours), the better the guide.</span>
+        </label>
+
+        <div class="field">
+          <span class="field-label">Or upload your sketch</span>
+          <label class="upload" for="sketch">
+            <input type="file" id="sketch" name="sketch" accept="image/*" />
+            <div class="upload-inner">
+              <span class="upload-icon">⬆</span>
+              <span class="upload-text">Drop an image or click to browse</span>
+              <span class="upload-sub">JPG, PNG, HEIC — up to ~10MB</span>
+            </div>
+          </label>
+          <div id="sketch-preview" class="sketch-preview hidden">
+            <img id="sketch-img" alt="Your sketch preview" />
+            <button type="button" id="clear-sketch" class="clear-btn">Remove</button>
+          </div>
+        </div>
+      </div>
+
+      <fieldset class="options">
+        <legend>Choose your medium</legend>
+        <label><input type="radio" name="medium" value="watercolor" checked /> Watercolour</label>
+        <label><input type="radio" name="medium" value="acrylic" /> Acrylic</label>
+        <label><input type="radio" name="medium" value="oil" /> Oil</label>
+        <label><input type="radio" name="medium" value="gouache" /> Gouache</label>
+        <label><input type="radio" name="medium" value="pencil" /> Coloured pencil</label>
+      </fieldset>
+
+      <fieldset class="options">
+        <legend>Your comfort level</legend>
+        <label><input type="radio" name="level" value="beginner" checked /> Total beginner</label>
+        <label><input type="radio" name="level" value="some" /> Some practice</label>
+        <label><input type="radio" name="level" value="returning" /> Returning painter</label>
+      </fieldset>
+
+      <button type="submit" class="cta">Generate my painting guide</button>
+    </form>
+  </section>
+
+  <section id="result" class="result hidden">
+    <h2 class="result-title">Your painting plan</h2>
+
+    <div class="result-grid">
+      <aside class="reference">
+        <h3>Reference</h3>
+        <div id="reference-frame" class="reference-frame">
+          <img id="reference-img" alt="Reference for your painting" />
+          <div id="reference-placeholder" class="reference-placeholder">
+            <span>An artist's rendering of your vision will appear here.</span>
+          </div>
+        </div>
+        <p id="reference-caption" class="reference-caption"></p>
+      </aside>
+
+      <article class="guide">
+        <div id="vision-echo" class="vision-echo"></div>
+
+        <div id="palette-block" class="guide-block">
+          <h3 id="palette">2. Your colour palette</h3>
+          <div id="palette-swatches" class="palette-row"></div>
+          <p id="palette-notes" class="palette-notes"></p>
+        </div>
+
+        <div class="guide-block">
+          <h3>3. Sketching the bones</h3>
+          <ol id="sketch-steps"></ol>
+        </div>
+
+        <div class="guide-block">
+          <h3>4. First washes &amp; base layers</h3>
+          <ol id="base-steps"></ol>
+        </div>
+
+        <div class="guide-block">
+          <h3>5. Mixing your shades</h3>
+          <ul id="mixing-tips"></ul>
+        </div>
+
+        <div class="guide-block">
+          <h3>6. Shadows, highlights &amp; depth</h3>
+          <ol id="shading-steps"></ol>
+        </div>
+
+        <div class="guide-block">
+          <h3>7. Effects that make it sing</h3>
+          <ul id="effects-tips"></ul>
+        </div>
+
+        <div class="guide-block encouragement">
+          <h3>One more thing</h3>
+          <p id="encouragement"></p>
+        </div>
+      </article>
+    </div>
+
+    <div class="result-actions">
+      <button type="button" id="restart" class="ghost">Start a different painting</button>
+      <button type="button" id="print" class="ghost">Print this guide</button>
+    </div>
+  </section>
+
+  <section id="how" class="how">
+    <h2>How Brushwork helps</h2>
+    <div class="how-grid">
+      <div class="how-card">
+        <span class="how-num">01</span>
+        <h4>You describe; we plan</h4>
+        <p>Type your vision or upload a sketch. We read for subject, mood, lighting and time of day.</p>
+      </div>
+      <div class="how-card">
+        <span class="how-num">02</span>
+        <h4>A palette, picked for you</h4>
+        <p>We suggest a small, harmonious palette so you don't get lost in 40 tubes of paint.</p>
+      </div>
+      <div class="how-card">
+        <span class="how-num">03</span>
+        <h4>Steps, not a wall of text</h4>
+        <p>Outline → base wash → mid-tones → shadows → highlights. Each phase, in order.</p>
+      </div>
+      <div class="how-card">
+        <span class="how-num">04</span>
+        <h4>Confidence built in</h4>
+        <p>Every step tells you what "good enough" looks like so you don't overwork the painting.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <p>Made for people who can see the picture but freeze at the canvas. Pick up the brush.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
