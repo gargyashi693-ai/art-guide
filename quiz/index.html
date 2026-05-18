@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+<meta name="theme-color" content="#0a0a0a" />
+<title>How Rich Are You Really? — by Aakash Attrey</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Inter:wght@300;400;500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app" id="app">
+
+    <!-- ─────────────  SCREEN 1 · COVER  ───────────── -->
+    <section class="screen screen-cover active" data-screen="cover">
+      <div class="cover-inner">
+        <div class="brand-mark">AA</div>
+        <div class="kicker">An interactive wealth-mirror by</div>
+        <div class="author">Aakash Attrey</div>
+
+        <h1 class="cover-title">
+          How Rich<br/>
+          Are You <em>Really</em>?
+        </h1>
+
+        <p class="cover-sub">
+          10 questions. 60 seconds. One uncomfortable number.
+        </p>
+
+        <button class="btn btn-gold" id="start-btn">
+          Find out →
+        </button>
+
+        <ul class="cover-meta">
+          <li>📊 Percentile vs India</li>
+          <li>🕰️ Real retirement age</li>
+          <li>💎 Gap to Aakash</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ─────────────  SCREEN 2 · QUIZ  ───────────── -->
+    <section class="screen screen-quiz" data-screen="quiz">
+      <header class="quiz-header">
+        <button class="back-btn" id="back-btn" aria-label="Back">←</button>
+        <div class="progress">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <div class="step-count" id="step-count">1 / 10</div>
+      </header>
+
+      <div class="quiz-body" id="quiz-body">
+        <!-- Question injected by JS -->
+      </div>
+
+      <footer class="quiz-footer">
+        <button class="btn btn-gold btn-wide" id="next-btn" disabled>
+          Next →
+        </button>
+      </footer>
+    </section>
+
+    <!-- ─────────────  SCREEN 3 · LEAD CAPTURE  ───────────── -->
+    <section class="screen screen-lead" data-screen="lead">
+      <div class="lead-inner">
+        <div class="lock-icon">🔒</div>
+        <h2>Your Wealth Report is ready.</h2>
+        <p class="lead-sub">
+          We'll WhatsApp you a detailed wealth plan based on your answers.
+          <span class="muted">Used once. Never shared.</span>
+        </p>
+
+        <label class="field">
+          <span>First name</span>
+          <input type="text" id="lead-name" placeholder="e.g. Rohan" autocomplete="given-name" />
+        </label>
+
+        <label class="field">
+          <span>WhatsApp number</span>
+          <div class="phone-wrap">
+            <span class="cc">+91</span>
+            <input type="tel" id="lead-phone" placeholder="98xxx xxxxx" maxlength="10" inputmode="numeric" />
+          </div>
+        </label>
+
+        <button class="btn btn-gold btn-wide" id="reveal-btn">
+          Reveal my number
+        </button>
+
+        <button class="link-btn" id="skip-lead">
+          Skip — show me anyway
+        </button>
+      </div>
+    </section>
+
+    <!-- ─────────────  SCREEN 4 · RESULT  ───────────── -->
+    <section class="screen screen-result" data-screen="result">
+      <div class="result-actions-top">
+        <button class="icon-btn" id="restart-btn" title="Retake">↻</button>
+      </div>
+
+      <article class="report-card" id="report-card">
+        <header class="report-head">
+          <div class="report-brand">AA</div>
+          <div class="report-title">YOUR WEALTH REPORT</div>
+          <div class="report-divider"></div>
+        </header>
+
+        <section class="report-block report-top">
+          <div class="report-label">You are in the</div>
+          <div class="report-big" id="r-percentile">TOP 8%</div>
+          <div class="report-label">of Indians 🇮🇳</div>
+        </section>
+
+        <section class="report-block report-mid">
+          <div class="harsh-label">But here's the harsh truth:</div>
+          <div class="report-mid-line">
+            At your current pace,<br/>
+            you'll retire at age
+          </div>
+          <div class="report-huge" id="r-retire-age">62</div>
+        </section>
+
+        <div class="report-rule"></div>
+
+        <section class="report-block report-gap">
+          <div class="aakash-line">Aakash retired at <strong>35</strong>.</div>
+          <div class="gap-line">
+            To live his life,<br/>you need
+          </div>
+          <div class="report-huge gold" id="r-gap">47x</div>
+          <div class="gap-sub">your current wealth.</div>
+        </section>
+
+        <div class="report-rule"></div>
+
+        <section class="report-block report-quote">
+          <div class="quote-1">You're closer than you think.</div>
+          <div class="quote-2">You're further than you fear.</div>
+        </section>
+
+        <footer class="report-foot">
+          <div class="cta-dm">
+            DM <span class="dm-code">"RETIRE RICH"</span>
+          </div>
+          <div class="cta-sub">to close the gap →</div>
+          <div class="handle">@_aakashattrey</div>
+        </footer>
+      </article>
+
+      <div class="result-actions">
+        <button class="btn btn-gold btn-wide" id="share-btn">
+          📲 Share my result
+        </button>
+        <button class="btn btn-ghost btn-wide" id="challenge-btn">
+          👯 Challenge a friend
+        </button>
+        <button class="btn btn-ghost btn-wide" id="compare-btn">
+          🥂 Compare with Aakash
+        </button>
+        <button class="link-btn" id="retake-btn">Retake the quiz</button>
+      </div>
+    </section>
+
+    <!-- ─────────────  SCREEN 5 · COMPARE  ───────────── -->
+    <section class="screen screen-compare" data-screen="compare">
+      <header class="compare-header">
+        <button class="back-btn" id="compare-back">←</button>
+        <div class="compare-title">YOU vs AAKASH</div>
+      </header>
+
+      <table class="compare-table" id="compare-table">
+        <!-- injected -->
+      </table>
+
+      <div class="compare-footnote">
+        Numbers based on your answers and Aakash's public benchmark
+        (₹5 Cr net worth · ₹15L/mo passive income · retired at 35).
+      </div>
+
+      <button class="btn btn-gold btn-wide" id="compare-dm">
+        DM "RETIRE RICH" to close the gap →
+      </button>
+    </section>
+
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
